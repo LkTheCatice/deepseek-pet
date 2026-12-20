@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# 构建与依赖缓存（本地生成，可重建）
+build/
+dist/
+.builddeps/
+.rembg/
+.video_deps/
+.piptmp/
+.wheels/
+vendor/
+
+# 运行产物
+data/
+*.log
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+stats.json
+balance_history.json
+bridge_seen.json
+bili_settings.json
+memes.json
+pet.log
+
+# 打包产物
+DeepSeekPet-*.zip
+DeepSeekPet-*.sha256.txt
+installer/
+test-builds/
+
+# 测试残留
+uitest-*/
+
+# 内部/部署相关（不公开）
+astrbot-patches/
+backups/
+review/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

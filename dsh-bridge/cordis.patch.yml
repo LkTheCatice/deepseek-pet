@@ -1,0 +1,7 @@
+# dsh-pet-bridge bundle patch.
+# The profile layer keeps no manual insert; this package owns its own entry.
+- insert:
+    - id: pet-bridge
+      name: dsh-pet-bridge
+      config:
+        model: deepseek-flash

@@ -1,0 +1,14 @@
+{
+  "name": "dsh-pet-bridge",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "description": "Loopback bridge between DeepSeek Harness and DeepSeek 小蓝鱼 desktop pet",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

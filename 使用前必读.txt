@@ -1,0 +1,59 @@
+DeepSeek 桌面宠物 · Windows 拦截说明
+================================
+
+先说结论
+--------
+你看到的两个提示不是同一种东西：
+
+1. “Windows 已保护你的电脑 / 无法识别的应用”
+   = SmartScreen，因为 DeepSeekPet.exe 没有可信代码签名。
+
+2. “打开这些文件可能会对你的计算机有害”
+   = Windows 附件管理器（Internet 安全设置），因为 zip 是从网上
+     下载的，带“来自 Internet”标记（Mark-of-the-Web），解压后
+     每个文件都继承了这个标记。
+
+第 2 个可以通过“先解锁 zip，再解压”彻底避免。
+第 1 个要彻底不提示，必须给 exe 做可信代码签名。
+
+推荐操作顺序（重要）
+--------------------
+1. 不要先解压！
+2. 右键下载好的 zip → 属性 → 勾选“解除锁定” → 确定。
+   或者在 PowerShell 里执行：
+
+       Unblock-File -LiteralPath ".\DeepSeekPet-v2.0.0-win64.zip"
+
+3. 然后再解压到一个新文件夹。
+4. 直接双击 DeepSeekPet\DeepSeekPet.exe，或双击 run.bat。
+   此时不会再有“打开这些文件可能会对你的计算机有害”。
+
+如果已经解压了
+--------------
+双击根目录的 `解除锁定.ps1`（右键 → 使用 PowerShell 运行），
+或运行 `run.bat`。它会对整个目录执行 Unblock-File。
+
+如果仍然出现 SmartScreen
+------------------------
+SmartScreen 是另一层机制，未签名 exe 即使没有 Internet 标记，
+也可能被提示“无法识别的应用”：
+
+- 点“更多信息” → “仍要运行”；
+- 或在 Windows 安全中心 → 应用和浏览器控制 → 基于声誉的保护
+  中调整“检查应用和文件”（不建议长期关闭）。
+
+想彻底消除 SmartScreen
+----------------------
+必须给 DeepSeekPet.exe 做可信代码签名：
+
+- 购买 OV/EV 代码签名证书，用 signtool 签名；
+- 或使用 Azure Trusted Signing / SignPath 等签名服务；
+- 或者把已有的 .pfx 证书交给项目，在发布流程里签名。
+
+仓库里已提供 `tools/sign_release.ps1`，有证书时可直接执行。
+自签名证书不能解决 SmartScreen 声誉问题，不建议用它冒充正式签名。
+
+为什么 run.bat 仍然保留
+-----------------------
+run.bat 会在启动前对整个目录再执行一次 Unblock-File，作为已经解压
+但忘记解锁时的兜底。它不能替代“解压前解锁 zip”这一步。
